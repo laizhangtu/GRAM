@@ -64,7 +64,7 @@ static Stats make_final_stats(
     return st;
 }
 
-// -€-€ post_refinement -€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€
+// post_refinement
 std::pair<Matrix4, Stats> post_refinement(
     const Matrix4& initial_T,
     const MatrixX& src,
@@ -135,7 +135,7 @@ std::pair<Matrix4, Stats> post_refinement(
     return {T, st};
 }
 
-// -€-€ progressive_refinement -€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€-€
+// progressive_refinement
 std::pair<Matrix4, Stats> progressive_refinement(
     const Matrix4& initial_T,
     const MatrixX& src,
