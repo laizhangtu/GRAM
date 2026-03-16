@@ -1,0 +1,23 @@
+# pixi environments
+.pixi
+*.egg-info
+uv.lock
+
+# build
+build/
+build-*/
+__pycache__/
+*.log
+results/
+*.pyc
+
+# IDE
+.claude/
+.history/
+.vscode/
+cmake/
+
+# test_data
+*.lnk
+*/*@
+data
