@@ -1,0 +1,141 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "common-base",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "TRUE"
+      }
+    },
+    {
+      "name": "mode-debug",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "mode-release",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE": "TRUE"
+      }
+    },
+    {
+      "name": "feature-cpu",
+      "hidden": true,
+      "cacheVariables": {
+        "GRAM_BUILD_PYTHON": "OFF",
+        "GRAM_USE_TORCH_GPU": "OFF"
+      }
+    },
+    {
+      "name": "feature-gpu",
+      "hidden": true,
+      "cacheVariables": {
+        "GRAM_BUILD_PYTHON": "ON",
+        "GRAM_USE_TORCH_GPU": "ON"
+      }
+    },
+    {
+      "name": "linux-base",
+      "hidden": true,
+      "inherits": "common-base",
+      "generator": "Ninja",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "linux-debug-CPU",
+      "displayName": "Linux Debug (C++ only)",
+      "inherits": ["linux-base", "mode-debug", "feature-cpu"],
+      "binaryDir": "${sourceDir}/build/linux-debug"
+    },
+    {
+      "name": "linux-debug-GPU",
+      "displayName": "Linux Debug (gpu)",
+      "inherits": ["linux-base", "mode-debug", "feature-gpu"],
+      "binaryDir": "${sourceDir}/build/linux-debug-gpu"
+    },
+    {
+      "name": "linux-release-GPU",
+      "displayName": "Linux Release (gpu)",
+      "inherits": ["linux-base", "mode-release", "feature-gpu"],
+      "binaryDir": "${sourceDir}/build/linux-release-gpu"
+    },
+    {
+      "name": "msvc-base",
+      "hidden": true,
+      "inherits": "common-base",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "cl"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "msvc-debug-CPU",
+      "displayName": "Windows Ninja Debug (cpu)",
+      "inherits": ["msvc-base", "mode-debug", "feature-cpu"],
+      "binaryDir": "${sourceDir}/build/windows-msvc-debug"
+    },
+    {
+      "name": "msvc-debug-GPU",
+      "displayName": "Windows Ninja Debug (gpu)",
+      "inherits": ["msvc-base", "mode-debug", "feature-gpu"],
+      "binaryDir": "${sourceDir}/build/windows-msvc-debug-gpu"
+    },
+    {
+      "name": "msvc-release-GPU",
+      "displayName": "Windows Ninja Release (gpu)",
+      "inherits": ["msvc-base", "mode-release", "feature-gpu"],
+      "binaryDir": "${sourceDir}/build/windows-msvc-release-gpu"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-linux-debug-CPU",
+      "displayName": "Build Linux Debug (cpu)",
+      "configurePreset": "linux-debug-CPU"
+    },
+    {
+      "name": "build-linux-debug-GPU",
+      "displayName": "Build Linux Debug (gpu)",
+      "configurePreset": "linux-debug-GPU"
+    },
+    {
+      "name": "build-linux-release-GPU",
+      "displayName": "Build Linux Release (gpu)",
+      "configurePreset": "linux-release-GPU"
+    },
+    {
+      "name": "build-msvc-debug-CPU",
+      "displayName": "Build Windows Ninja Debug (cpu)",
+      "configurePreset": "msvc-debug-CPU"
+    },
+    {
+      "name": "build-msvc-debug-GPU",
+      "displayName": "Build Windows Ninja Debug (gpu)",
+      "configurePreset": "msvc-debug-GPU"
+    },
+    {
+      "name": "build-msvc-release-GPU",
+      "displayName": "Build Windows Ninja Release (gpu)",
+      "configurePreset": "msvc-release-GPU"
+    }
+  ]
+}
