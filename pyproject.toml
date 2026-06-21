@@ -1,0 +1,36 @@
+[project]
+name = "gram"
+version = "0.1.0"
+description = "GRAM point-cloud registration demos and Python tooling"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "tyro",
+]
+
+[project.optional-dependencies]
+bindings = [
+    "pybind11",
+]
+bench = [
+    "laspy",
+    "open3d",
+    "scipy",
+]
+gpu = [
+    "torch",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
