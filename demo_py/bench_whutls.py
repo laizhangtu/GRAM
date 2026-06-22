@@ -5,15 +5,13 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
+import pygram
 import tyro
 
 from registration_runner import (
 	RegistrationArgs,
-	add_to_syspath,
 	compute_transformation_error,
-	load_pygram_module,
 	maybe_subsample_correspondences,
-	resolve_build_dir,
 	run_registration,
 )
 
@@ -308,10 +306,6 @@ def main() -> None:
 	if args.eval_mode == "online" and args.base_first_fallback:
 		print("[INFO] In online mode, base-first fallback uses proxy inlier_ratio to detect failure.")
 
-	dir_build = resolve_build_dir(args.dir_build, __file__)
-	add_to_syspath(dir_build)
-	pygram = load_pygram_module(dir_build)
-
 	dataset_dir = args.dir_dataset if args.dir_dataset else default_dataset_dir()
 	ds = WHUTLSDataset(
 		base_dir=dataset_dir,
@@ -385,4 +379,3 @@ def main() -> None:
 
 if __name__ == "__main__":
 	main()
-

@@ -1,14 +1,7 @@
-﻿import importlib
-import os
-import sys
-from dataclasses import dataclass
-from pathlib import Path
+﻿from dataclasses import dataclass
 from typing import Literal, Optional
 
 import numpy as np
-
-
-_WINDOWS_DLL_DIR_HANDLES = []
 
 
 @dataclass
@@ -51,94 +44,6 @@ class RegistrationArgs:
 
     succ_rre_deg: float = 5.0
     succ_rte: float = 0.5
-
-    dir_build: Optional[str] = None
-
-
-def infer_repo_root(current_file: str) -> Path:
-    return Path(current_file).resolve().parents[1]
-
-
-def _iter_candidate_build_dirs(build_root: Path) -> list[Path]:
-    candidates = [build_root]
-    if build_root.is_dir():
-        for child in sorted(build_root.iterdir()):
-            if not child.is_dir() or child.name.startswith("."):
-                continue
-            candidates.append(child)
-    return candidates
-
-
-def _find_pygram_module_candidates(build_path: Path) -> list[Path]:
-    module_candidates = []
-    for candidate_dir in _candidate_module_dirs(build_path):
-        module_candidates.extend(sorted(candidate_dir.glob("pygram*.so")))
-        module_candidates.extend(sorted(candidate_dir.glob("pygram*.pyd")))
-    return module_candidates
-
-
-def resolve_build_dir(dir_build: Optional[str], current_file: str) -> str:
-    if dir_build:
-        return dir_build
-    repo_root = infer_repo_root(current_file)
-    build_root = repo_root / "build"
-    for candidate in _iter_candidate_build_dirs(build_root):
-        if _find_pygram_module_candidates(candidate):
-            return str(candidate)
-    return str(build_root)
-
-
-def add_to_syspath(path: str) -> None:
-    abs_path = os.path.abspath(path)
-    if abs_path not in sys.path:
-        sys.path.insert(0, abs_path)
-
-
-def _register_windows_dll_directory(path: Path) -> None:
-    if os.name != "nt" or not hasattr(os, "add_dll_directory"):
-        return
-    if not path.is_dir():
-        return
-    handle = os.add_dll_directory(str(path))
-    _WINDOWS_DLL_DIR_HANDLES.append(handle)
-
-
-def _register_pygram_windows_dll_dirs(module_path: Path) -> None:
-    _register_windows_dll_directory(module_path.parent)
-
-
-def _candidate_module_dirs(build_path: Path) -> list[Path]:
-    candidates = [build_path]
-    for name in ("Release", "RelWithDebInfo", "MinSizeRel", "Debug"):
-        candidate = build_path / name
-        if candidate.is_dir():
-            candidates.append(candidate)
-    return candidates
-
-
-def load_pygram_module(dir_build: str):
-    build_path = Path(dir_build)
-    module_candidates = []
-    searched_build_dirs = []
-    for candidate_build_dir in _iter_candidate_build_dirs(build_path):
-        searched_build_dirs.append(candidate_build_dir)
-        module_candidates.extend(_find_pygram_module_candidates(candidate_build_dir))
-
-    if not module_candidates:
-        searched = ", ".join(str(path) for path in searched_build_dirs)
-        raise FileNotFoundError(
-            f"pygram module not found in {searched}. Build it with CMake option GRAM_BUILD_PYTHON=ON."
-        )
-
-    module_path = module_candidates[0]
-    add_to_syspath(str(module_path.parent))
-    if os.name == "nt":
-        _register_pygram_windows_dll_dirs(module_path)
-
-    if "pygram" in sys.modules:
-        return sys.modules["pygram"]
-
-    return importlib.import_module("pygram")
 
 
 def maybe_subsample_correspondences(
@@ -368,4 +273,3 @@ def run_registration(
         return np.asarray(result.T), stats_to_dict(result.stats)
 
     raise ValueError(f"Unknown method: {args.method}")
-

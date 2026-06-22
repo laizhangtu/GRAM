@@ -1,36 +1,53 @@
+[build-system]
+requires = [
+    "scikit-build-core>=0.10",
+    "pybind11>=2.11",
+]
+build-backend = "scikit_build_core.build"
+
 [project]
-name = "gram"
+name = "pygram"
 version = "0.1.0"
-description = "GRAM point-cloud registration demos and Python tooling"
+description = "Python bindings and tooling for GRAM point-cloud registration"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "numpy",
-    "tyro",
+    "torch",
 ]
 
 [project.optional-dependencies]
-bindings = [
-    "pybind11",
+demo = [
+    "open3d",
 ]
 bench = [
     "laspy",
     "open3d",
     "scipy",
-]
-gpu = [
-    "torch",
+    "tyro",
 ]
 
 [dependency-groups]
+build = [
+    "cmake>=3.23",
+    "ninja",
+    "pybind11>=2.11",
+    "scikit-build-core>=0.10",
+]
 dev = [
     "ruff",
 ]
 
-[tool.uv]
-package = false
+[tool.scikit-build]
+cmake.source-dir = "."
+build-dir = "build/python/{wheel_tag}"
+wheel.packages = []
+cmake.args = [
+    "-DGRAM_BUILD_PYTHON=ON",
+    "-DGRAM_USE_TORCH_GPU=ON",
+    "-DGRAM_REQUIRE_TORCH_GPU=ON",
+]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-
