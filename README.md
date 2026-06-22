@@ -5,6 +5,7 @@
 ### Graph-Guided Robust Registration with Multi-Scale Compatibility for Point Clouds
 
 <p>
+  <a href="https://doi.org/10.1016/j.measurement.2026.122288"><img src="https://img.shields.io/badge/Paper-Measurement-red.svg" alt="Paper"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/C%2B%2B-17-blue.svg" alt="C++17">
   <img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg" alt="Python 3.11+">
